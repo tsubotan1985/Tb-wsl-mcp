@@ -7,8 +7,6 @@ House rules from `._common` apply: typed parameters, a short first sentence in t
 docstring, a dict back, `logging` rather than `print`.
 """
 
-from __future__ import annotations
-
 import datetime as _dt
 import os
 import re

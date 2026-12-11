@@ -157,7 +157,7 @@ def register(reg: Registrar) -> None:
         notes: str | None = None,
         vcard: str | None = None,
         confirm: bool = False,
-        consent: Gate("add a contact to the address book") = None,  # type: ignore[valid-type]
+        consent: Gate("add a contact to the address book", tier=0) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Add a contact to an address book.
 
@@ -201,7 +201,7 @@ def register(reg: Registrar) -> None:
         notes: str | None = None,
         vcard: str | None = None,
         confirm: bool = False,
-        consent: Gate("change this contact's details") = None,  # type: ignore[valid-type]
+        consent: Gate("change this contact's details", tier=0) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Change fields on an existing contact.
 
@@ -231,7 +231,7 @@ def register(reg: Registrar) -> None:
     async def contact_delete(
         contact_id: str,
         confirm: bool = False,
-        consent: Gate("delete this contact") = None,  # type: ignore[valid-type]
+        consent: Gate("delete this contact", tier=1) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Delete a contact. There is no Trash for contacts, so this cannot be undone.
@@ -268,7 +268,7 @@ def register(reg: Registrar) -> None:
     async def addressbook_create(
         name: str,
         confirm: bool = False,
-        consent: Gate("create a new address book") = None,  # type: ignore[valid-type]
+        consent: Gate("create a new address book", tier=0) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Create an empty local address book."""
         guard_write("create address books")
@@ -282,7 +282,7 @@ def register(reg: Registrar) -> None:
     async def addressbook_delete(
         address_book_id: str,
         confirm: bool = False,
-        consent: Gate("delete this address book and its contacts") = None,  # type: ignore[valid-type]
+        consent: Gate("delete this address book and its contacts", tier=1) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Delete an address book together with all its contacts and mailing lists.
@@ -323,7 +323,7 @@ def register(reg: Registrar) -> None:
         nickname: str | None = None,
         description: str | None = None,
         confirm: bool = False,
-        consent: Gate("create a mailing list") = None,  # type: ignore[valid-type]
+        consent: Gate("create a mailing list", tier=0) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Create an empty mailing list in an address book.
 
@@ -351,7 +351,7 @@ def register(reg: Registrar) -> None:
         mailing_list_id: str,
         contact_id: str,
         confirm: bool = False,
-        consent: Gate("add a contact to a mailing list") = None,  # type: ignore[valid-type]
+        consent: Gate("add a contact to a mailing list", tier=0) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Add an existing contact to a mailing list.
 
@@ -377,7 +377,7 @@ def register(reg: Registrar) -> None:
         mailing_list_id: str,
         contact_id: str,
         confirm: bool = False,
-        consent: Gate("remove a contact from a mailing list") = None,  # type: ignore[valid-type]
+        consent: Gate("remove a contact from a mailing list", tier=0) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Take a contact off a mailing list. The contact itself is left alone."""
         guard_write("change mailing list membership")

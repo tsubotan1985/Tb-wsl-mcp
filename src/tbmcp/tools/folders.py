@@ -168,7 +168,7 @@ def register(reg: Registrar) -> None:
         parent_id: str | None = None,
         account_id: str | None = None,
         confirm: bool = False,
-        consent: Gate("create a folder") = None,  # type: ignore[valid-type]
+        consent: Gate("create a folder", tier=0) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Create a folder inside another folder, or at the top of an account."""
         guard_write("create folders")
@@ -190,7 +190,7 @@ def register(reg: Registrar) -> None:
         folder_id: str,
         new_name: str,
         confirm: bool = False,
-        consent: Gate("rename a folder") = None,  # type: ignore[valid-type]
+        consent: Gate("rename a folder", tier=0) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Rename a folder, keeping its messages and subfolders."""
         guard_write("rename folders")
@@ -210,7 +210,7 @@ def register(reg: Registrar) -> None:
         folder_id: str,
         destination_id: str,
         confirm: bool = False,
-        consent: Gate("move a folder and everything in it") = None,  # type: ignore[valid-type]
+        consent: Gate("move a folder and everything in it", tier=0) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Move a folder under a different parent, with its subfolders.
@@ -240,7 +240,7 @@ def register(reg: Registrar) -> None:
         folder_id: str,
         destination_id: str,
         confirm: bool = False,
-        consent: Gate("copy a folder and everything in it") = None,  # type: ignore[valid-type]
+        consent: Gate("copy a folder and everything in it", tier=0) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Copy a folder and its contents under another parent, leaving the original."""
         guard_write("copy folders")
@@ -260,7 +260,7 @@ def register(reg: Registrar) -> None:
     async def folder_delete(
         folder_id: str,
         confirm: bool = False,
-        consent: Gate("delete a folder and everything in it") = None,  # type: ignore[valid-type]
+        consent: Gate("delete a folder and everything in it", tier=1) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Delete a folder, its subfolders and every message in them.
@@ -291,7 +291,7 @@ def register(reg: Registrar) -> None:
         folder_id: str,
         include_subfolders: bool = False,
         confirm: bool = False,
-        consent: Gate("mark a whole folder as read") = None,  # type: ignore[valid-type]
+        consent: Gate("mark a whole folder as read", tier=0) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Mark every message in a folder as read.
 
@@ -340,7 +340,7 @@ def register(reg: Registrar) -> None:
         folder_id: str | None = None,
         remove_subfolders: bool = True,
         confirm: bool = False,
-        consent: Gate("permanently delete everything in Trash") = None,  # type: ignore[valid-type]
+        consent: Gate("permanently delete everything in Trash", tier=2) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Permanently delete everything in one account's Trash.
@@ -378,7 +378,7 @@ def register(reg: Registrar) -> None:
         account_id: str | None = None,
         folder_id: str | None = None,
         confirm: bool = False,
-        consent: Gate("permanently delete everything in Junk") = None,  # type: ignore[valid-type]
+        consent: Gate("permanently delete everything in Junk", tier=2) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Permanently delete everything in one account's Junk folder.
@@ -412,7 +412,7 @@ def register(reg: Registrar) -> None:
         folder_id: str,
         include_subfolders: bool = False,
         confirm: bool = False,
-        consent: Gate("download a folder for offline use") = None,  # type: ignore[valid-type]
+        consent: Gate("download a folder for offline use", tier=0) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Fetch an IMAP folder's message bodies so they are available offline.
 
@@ -433,7 +433,7 @@ def register(reg: Registrar) -> None:
         folder_id: str | None = None,
         account_id: str | None = None,
         confirm: bool = False,
-        consent: Gate("compact folders and rewrite their message stores") = None,  # type: ignore[valid-type]
+        consent: Gate("compact folders and rewrite their message stores", tier=1) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Reclaim the disk space left behind by deleted messages.
 

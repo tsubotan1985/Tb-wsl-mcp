@@ -86,7 +86,7 @@ def register(reg: Registrar) -> None:
     async def mail_batch_apply(
         plan_id: str,
         confirm: bool = False,
-        consent: Gate("apply the reviewed batch of message changes") = None,  # type: ignore[valid-type]
+        consent: Gate("apply the reviewed batch of message changes", tier=0) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Apply a preview once and return its operation id for tb_operation_status.
 
@@ -103,7 +103,7 @@ def register(reg: Registrar) -> None:
     async def mail_batch_undo(
         operation_id: str,
         confirm: bool = False,
-        consent: Gate("undo confirmed changes from this batch") = None,  # type: ignore[valid-type]
+        consent: Gate("undo confirmed changes from this batch", tier=0) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Undo confirmed batch changes whose touched fields have not changed again.
 

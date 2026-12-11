@@ -268,7 +268,7 @@ def register(reg: Registrar) -> None:
         online_search: bool = False,
         parent_folder_id: str | None = None,
         confirm: bool = False,
-        consent: Gate("create a saved search in Thunderbird") = None,  # type: ignore[valid-type]
+        consent: Gate("create a saved search in Thunderbird", tier=0) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Create a saved search that appears in the folder pane.
@@ -314,7 +314,7 @@ def register(reg: Registrar) -> None:
         terms: list[dict[str, Any]] | None = None,
         online_search: bool | None = None,
         confirm: bool = False,
-        consent: Gate("change a saved search") = None,  # type: ignore[valid-type]
+        consent: Gate("change a saved search", tier=0) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Redefine an existing saved search, by name or uri.
@@ -349,7 +349,7 @@ def register(reg: Registrar) -> None:
     async def search_saved_delete(
         saved_search: str,
         confirm: bool = False,
-        consent: Gate("delete a saved search") = None,  # type: ignore[valid-type]
+        consent: Gate("delete a saved search", tier=1) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Remove a saved search. The messages it listed are not touched.
 

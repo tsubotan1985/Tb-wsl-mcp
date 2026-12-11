@@ -97,6 +97,13 @@ class Settings:
     yolo: bool = False
     """Skip every confirmation gate. Opt-in, never a default."""
 
+    consent: str = "all"
+    """Which confirmation gates still ask: `all` (default), `reversible` skips tier 0,
+    `dangerous` skips tiers 0 and 1, `none` skips everything."""
+
+    consent_allow: tuple[str, ...] = ()
+    """Tools whose gate is skipped regardless of tier (`--consent-allow`, repeatable)."""
+
     unsafe_prefs: bool = False
     """Allow preference writes outside PREF_ALLOWLIST (the denylist still applies)."""
 
@@ -125,6 +132,12 @@ class Settings:
             toolsets=parse_toolsets(os.environ.get("TBMCP_TOOLSETS")),
             read_only=cls._flag("TBMCP_READ_ONLY", False),
             yolo=cls._flag("TBMCP_YOLO", False),
+            consent=parse_consent(os.environ.get("TBMCP_CONSENT")),
+            consent_allow=tuple(
+                t.strip()
+                for t in (os.environ.get("TBMCP_CONSENT_ALLOW") or "").split(",")
+                if t.strip()
+            ),
             unsafe_prefs=cls._flag("TBMCP_UNSAFE_PREFS", False),
             send_mode="send" if os.environ.get("TBMCP_SEND", "draft") == "send" else "draft",
             profile=os.environ.get("TBMCP_PROFILE") or None,
@@ -160,6 +173,22 @@ class Settings:
             f"{name} is outside the reviewed preference allowlist. Start the server with "
             "--unsafe-prefs to permit it."
         )
+
+
+#: What `--consent` accepts, and the tier each mode still asks about. A gate below
+#: the floor is approved without a prompt; at or above it the user is asked.
+CONSENT_MODES: dict[str, int] = {"all": 0, "reversible": 1, "dangerous": 2, "none": 3}
+
+
+def parse_consent(raw: str | None) -> str:
+    """Validate `--consent` / `TBMCP_CONSENT`; a typo must not quietly disable gates."""
+    if raw is None or not raw.strip():
+        return "all"
+    mode = raw.strip().lower()
+    if mode not in CONSENT_MODES:
+        known = ", ".join(CONSENT_MODES)
+        raise SystemExit(f"unknown consent mode {mode!r}; choose from: {known}")
+    return mode
 
 
 def parse_toolsets(raw: str | None) -> tuple[str, ...]:

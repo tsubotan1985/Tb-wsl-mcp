@@ -232,7 +232,7 @@ def register(reg: Registrar) -> None:
         setting: str,
         value: str | int | bool,
         confirm: bool = False,
-        consent: Gate("change an incoming mail server setting") = None,  # type: ignore[valid-type]
+        consent: Gate("change an incoming mail server setting", tier=2) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Change one incoming server setting. Getting the connection wrong stops mail.
@@ -271,7 +271,7 @@ def register(reg: Registrar) -> None:
         setting: str,
         value: str | int | bool,
         confirm: bool = False,
-        consent: Gate("change an account's junk mail settings") = None,  # type: ignore[valid-type]
+        consent: Gate("change an account's junk mail settings", tier=2) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Change one junk-mail setting for an account.
@@ -316,7 +316,7 @@ def register(reg: Registrar) -> None:
         value: str | int | bool,
         identity_key: str | None = None,
         confirm: bool = False,
-        consent: Gate("change where an account files sent mail and drafts") = None,  # type: ignore[valid-type]
+        consent: Gate("change where an account files sent mail and drafts", tier=2) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Change where an identity files sent mail, drafts, templates or archives.
@@ -358,7 +358,7 @@ def register(reg: Registrar) -> None:
         setting: str,
         value: str | int | bool,
         confirm: bool = False,
-        consent: Gate("change an account's synchronisation settings") = None,  # type: ignore[valid-type]
+        consent: Gate("change an account's synchronisation settings", tier=2) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Change one offline or synchronisation setting for an account.
@@ -419,7 +419,7 @@ def register(reg: Registrar) -> None:
         bcc_list: str | None = None,
         catch_all: bool | None = None,
         confirm: bool = False,
-        consent: Gate("change one of the user's sending identities") = None,  # type: ignore[valid-type]
+        consent: Gate("change one of the user's sending identities", tier=2) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Change an identity's addresses and composition defaults.
@@ -465,7 +465,7 @@ def register(reg: Registrar) -> None:
         attach: bool = True,
         below_quote: bool = True,
         confirm: bool = False,
-        consent: Gate("replace an identity's signature") = None,  # type: ignore[valid-type]
+        consent: Gate("replace an identity's signature", tier=2) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Replace an identity's signature text, or point it at a file.
@@ -525,7 +525,7 @@ def register(reg: Registrar) -> None:
         description: str | None = None,
         make_default: bool = False,
         confirm: bool = False,
-        consent: Gate("add an outgoing mail server") = None,  # type: ignore[valid-type]
+        consent: Gate("add an outgoing mail server", tier=2) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Add an SMTP server. Nothing sends through it until an identity points at it.
@@ -566,7 +566,7 @@ def register(reg: Registrar) -> None:
         auth_method: AuthMethod | None = None,
         description: str | None = None,
         confirm: bool = False,
-        consent: Gate("change an outgoing mail server") = None,  # type: ignore[valid-type]
+        consent: Gate("change an outgoing mail server", tier=2) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Change an existing SMTP server. Only the fields you pass are touched.
@@ -600,7 +600,7 @@ def register(reg: Registrar) -> None:
     async def smtp_delete(
         server_key: str,
         confirm: bool = False,
-        consent: Gate("delete an outgoing mail server") = None,  # type: ignore[valid-type]
+        consent: Gate("delete an outgoing mail server", tier=2) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Remove an SMTP server. Identities using it will be left unable to send.
@@ -629,7 +629,7 @@ def register(reg: Registrar) -> None:
     async def smtp_set_default(
         server_key: str,
         confirm: bool = False,
-        consent: Gate("change the default outgoing mail server") = None,  # type: ignore[valid-type]
+        consent: Gate("change the default outgoing mail server", tier=2) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Make one SMTP server the default for identities that have none of their own."""
