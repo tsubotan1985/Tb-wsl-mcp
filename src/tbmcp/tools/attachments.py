@@ -43,7 +43,7 @@ def register(reg: Registrar) -> None:
     async def mail_attachments_save(
         plan_id: str,
         confirm: bool = False,
-        consent: Gate("save the reviewed attachments to the selected directory") = None,  # type: ignore[valid-type]
+        consent: Gate("save the reviewed attachments to the selected directory", tier=0) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Save a frozen attachment plan once, without overwriting existing files.
 

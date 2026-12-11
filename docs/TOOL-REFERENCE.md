@@ -1,6 +1,6 @@
 # Tool reference
 
-All 124 tools, generated from the code by `tools/gen_tool_reference.py`.
+All 128 tools, generated from the code by `tools/gen_tool_reference.py`.
 Do not edit by hand.
 
 `read` tools do not modify mail or export files and are the only ones registered under
@@ -528,6 +528,60 @@ An empty list is the normal answer. Anything here was queued with
 the next 'Send Unsent Messages'.
 
 Parameters: limit
+
+*(bold means required; `confirm` is the confirmation gate)*
+
+## `hermes` — 4 tools *(in the default toolset)*
+
+
+
+### `send_preflight` · read
+
+Check recipients and headers before sending. Sends nothing.
+
+Reports which recipients are outside the organisation, whether a display
+name would appear where a bare address is required, and which identity the
+message would go out as. Domains come from `internal_domains`
+(comma-separated) or TBMCP_INTERNAL_DOMAINS, else the account's own domain.
+
+Parameters: **to**, cc, subject, internal_domains
+
+*(bold means required; `confirm` is the confirmation gate)*
+
+### `send_bounces` · read
+
+List recent bounce and non-delivery notices. Sends nothing.
+
+Scans the newest mail in every Inbox for postmaster and MAILER-DAEMON
+senders, then pulls the failed addresses out of the bodies. Use it after
+sending to an unfamiliar domain, where rejection often arrives minutes later.
+
+Parameters: lookback_hours, limit
+
+*(bold means required; `confirm` is the confirmation gate)*
+
+### `signature_candidates` · read
+
+Extract signature blocks from recent Sent messages. Sends nothing.
+
+Reads the last `sample` messages in a Sent folder and returns the trailing
+blocks, most frequent first, so a signature can be copied from what was
+actually sent rather than invented.
+
+Parameters: sample
+
+*(bold means required; `confirm` is the confirmation gate)*
+
+### `mail_unreplied` · read
+
+List conversations where a reply is still owed — by either side.
+
+`direction="inbound"` finds mail addressed to you whose thread nobody has
+answered from your account. `"outbound"` finds your own mail that drew no
+human reply (Thunderbird's index does that work). `"both"` returns each.
+A candidate is evidence, not an instruction: read it before replying.
+
+Parameters: direction, lookback_days, waiting_days, limit
 
 *(bold means required; `confirm` is the confirmation gate)*
 

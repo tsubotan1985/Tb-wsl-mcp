@@ -69,6 +69,8 @@ def _settings_from_args(args: argparse.Namespace) -> Settings:
         toolsets=toolsets,
         read_only=True if getattr(args, "read_only", False) else None,
         yolo=True if getattr(args, "yolo", False) else None,
+        consent=getattr(args, "consent", None),
+        consent_allow=tuple(getattr(args, "consent_allow", None) or ()) or None,
         unsafe_prefs=True if getattr(args, "unsafe_prefs", False) else None,
         send_mode="send" if getattr(args, "send", False) else None,
         profile=getattr(args, "profile", None),
@@ -504,12 +506,10 @@ def cmd_call(args: argparse.Namespace) -> int:
 
     try:
         result = asyncio.run(run())
-    except Exception as exc:  # noqa: BLE001 - the answer is the error, printed for a human
+    except Exception as exc:
         print(f"{type(exc).__name__}: {exc}", file=sys.stderr)
         return 1
-    print(
-        json.dumps(result, ensure_ascii=False, indent=2 if args.json else None, default=str)
-    )
+    print(json.dumps(result, ensure_ascii=False, indent=2 if args.json else None, default=str))
     return 0
 
 
@@ -581,6 +581,18 @@ def build_parser() -> argparse.ArgumentParser:
         sub.add_argument("--read-only", action="store_true", help="register no mutating tools")
         sub.add_argument(
             "--yolo", action="store_true", help="skip every confirmation gate (dangerous)"
+        )
+        sub.add_argument(
+            "--consent",
+            choices=("all", "reversible", "dangerous", "none"),
+            help="which gates still ask: all (default), reversible skips routine "
+            "changes, dangerous skips routine and consequential ones, none skips all",
+        )
+        sub.add_argument(
+            "--consent-allow",
+            action="append",
+            metavar="TOOL",
+            help="never ask about this tool, whatever its tier (repeatable)",
         )
         sub.add_argument(
             "--unsafe-prefs",

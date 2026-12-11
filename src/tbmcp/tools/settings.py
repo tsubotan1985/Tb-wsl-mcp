@@ -569,7 +569,7 @@ def register(reg: Registrar) -> None:
         type: Literal["bool", "int", "string"],  # the wire contract's name; shadows a builtin
         value: bool | int | str,
         confirm: bool = False,
-        consent: Gate("change a Thunderbird preference") = None,  # type: ignore[valid-type]
+        consent: Gate("change a Thunderbird preference", tier=1) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Change one Thunderbird preference.
@@ -630,7 +630,7 @@ def register(reg: Registrar) -> None:
     async def pref_reset(
         name: str,
         confirm: bool = False,
-        consent: Gate("reset a Thunderbird preference to its default") = None,  # type: ignore[valid-type]
+        consent: Gate("reset a Thunderbird preference to its default", tier=1) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Clear a user-set preference so the shipped default applies again.
 
@@ -681,7 +681,7 @@ def register(reg: Registrar) -> None:
         mark_as_read_on_spam: bool | None = None,
         logging_enabled: bool | None = None,
         confirm: bool = False,
-        consent: Gate("change Thunderbird's junk filter settings") = None,  # type: ignore[valid-type]
+        consent: Gate("change Thunderbird's junk filter settings", tier=1) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Change the global junk filter settings. Only the fields you pass are touched.
 
@@ -716,7 +716,7 @@ def register(reg: Registrar) -> None:
         header_message_ids: list[str],
         classification: Literal["junk", "good"],
         confirm: bool = False,
-        consent: Gate("train Thunderbird's junk filter on these messages") = None,  # type: ignore[valid-type]
+        consent: Gate("train Thunderbird's junk filter on these messages", tier=1) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Teach the junk filter that these messages are junk, or are not.

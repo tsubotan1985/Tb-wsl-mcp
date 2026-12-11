@@ -219,7 +219,7 @@ def register(reg: Registrar) -> None:
     @reg.write_tool(title="Restart Thunderbird", annotations=DESTRUCTIVE)
     async def tb_restart(
         confirm: bool = False,
-        consent: Gate("restart Thunderbird") = None,  # type: ignore[valid-type]
+        consent: Gate("restart Thunderbird", tier=2) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Restart Thunderbird. Every call in flight fails, including other clients'.
 

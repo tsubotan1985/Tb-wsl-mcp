@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 from tbmcp import safety
-from tbmcp.config import Settings
+from tbmcp.config import Settings, parse_consent
 from tbmcp.errors import BlockedError
 from tbmcp.safety import Consent, consent_for, guard_write, require
 
@@ -128,3 +128,94 @@ def test_annotation_sets_are_honest() -> None:
     assert safety.IDEMPOTENT_WRITE.idempotent_hint
     assert safety.NEEDS_INTERACTION == {"anthropic/requiresUserInteraction": True}
     assert safety.large_output(999_999)["anthropic/maxResultSizeChars"] == 500_000
+
+
+# --------------------------------------------------------------- consent tiers
+
+
+class _Askable:
+    """A client that can be prompted, so a gate that still asks returns `Elicit`."""
+
+    class Capabilities:
+        elicitation = {"form": True}
+
+    client_capabilities = Capabilities()
+
+
+def _asked(outcome) -> bool:
+    return type(outcome).__name__ == "Elicit"
+
+
+async def test_consent_mode_all_still_asks_for_every_tier() -> None:
+    safety.set_settings(Settings(consent="all"))
+    for tier in (0, 1, 2):
+        assert _asked(
+            await consent_for("move these messages", tier=tier)(confirm=False, ctx=_Askable())
+        )
+
+
+async def test_reversible_mode_skips_only_routine_gates() -> None:
+    safety.set_settings(Settings(consent="reversible"))
+    routine = await consent_for("move these messages", tier=0)(confirm=False, ctx=_Askable())
+    assert isinstance(routine, Consent) and routine.approve
+    assert _asked(await consent_for("delete these messages", tier=1)(confirm=False, ctx=_Askable()))
+
+
+async def test_dangerous_mode_skips_deletes_that_land_in_trash() -> None:
+    safety.set_settings(Settings(consent="dangerous"))
+    trash = await consent_for("delete these messages", tier=1)(confirm=False, ctx=_Askable())
+    assert isinstance(trash, Consent) and trash.approve
+    assert _asked(await consent_for("send this message", tier=2)(confirm=False, ctx=_Askable()))
+
+
+async def test_permanent_delete_is_never_covered_by_the_mode() -> None:
+    """`permanent=true` is the difference between Trash and gone. The resolver reads it
+    by name, so a policy that waves Trash deletes through must still ask here."""
+    safety.set_settings(Settings(consent="dangerous"))
+    resolver = consent_for("delete these messages", tier=1, escalate=("permanent",))
+    soft = await resolver(confirm=False, ctx=_Askable(), permanent=False)
+    assert isinstance(soft, Consent) and soft.approve
+    assert _asked(await resolver(confirm=False, ctx=_Askable(), permanent=True))
+
+
+async def test_consent_allow_skips_one_named_tool_and_no_others() -> None:
+    safety.set_settings(Settings(consent="all", consent_allow=("mail_delete",)))
+    allowed = consent_for("delete these messages", tier=1)
+    allowed.__tbmcp_tool__ = "mail_delete"
+    outcome = await allowed(confirm=False, ctx=_Askable())
+    assert isinstance(outcome, Consent) and outcome.approve
+
+    other = consent_for("delete these messages", tier=1)
+    other.__tbmcp_tool__ = "folder_delete"
+    assert _asked(await other(confirm=False, ctx=_Askable()))
+
+
+async def test_a_policy_never_invents_a_channel() -> None:
+    """Pre-approval is the only thing a policy may do; without one and without a
+    client to ask, the call must still come back as `NO_CHANNEL`."""
+    safety.set_settings(Settings(consent="all"))
+    outcome = await consent_for("do the thing", tier=0)(confirm=False, ctx=None)
+    assert outcome.note == safety.NO_CHANNEL and not outcome.approve
+
+
+def test_unknown_consent_mode_is_rejected_at_startup() -> None:
+    with pytest.raises(SystemExit):
+        parse_consent("sometimes")
+
+
+def test_unknown_escalation_argument_is_rejected() -> None:
+    with pytest.raises(ValueError):
+        consent_for("do the thing", escalate=("dry_run_only",))
+
+
+async def test_registered_tools_report_their_tier() -> None:
+    """The tier table is what a policy reads, so it has to survive registration."""
+    from tbmcp.server import build_server
+
+    build_server(Settings(toolsets=("mail", "folders", "compose")))
+    specs = safety.gate_specs()
+    assert specs["mail_move"].tier == safety.TIER_ROUTINE
+    assert specs["mail_delete"].tier == safety.TIER_CONSEQUENTIAL
+    assert specs["mail_delete"].escalate == ("permanent",)
+    assert specs["mail_send"].tier == safety.TIER_IRREVERSIBLE
+    assert all(0 <= spec.tier <= 2 for spec in specs.values())

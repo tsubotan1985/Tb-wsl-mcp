@@ -44,6 +44,9 @@ Notes that will save you a round trip:
 - Anything that deletes, sends, or changes settings needs `confirm=true` (or an
   approval prompt). If a call comes back asking for confirmation, ask the user
   first, then repeat the call with `confirm=true`.
+- Gates are tiered (routine, consequential, irreversible) and the host may start this
+  server with `--consent`, which pre-approves the lower tiers; a call that ran without
+  a prompt still happened.
 - Settings live in two places: `pref_*` for global preferences and `account_*` for
   per-account server/identity configuration. Read before writing; both report the
   old value so you can undo.
@@ -95,6 +98,9 @@ class Registrar:
         if mutates and self.settings.read_only:
             self.skipped.append(fn.__name__)
             return fn
+        # Bind the tool's name to its consent resolver before the SDK inspects the
+        # signature: the policy addresses gates by tool name.
+        safety.bind_gate(fn)
         self.mcp.add_tool(
             _as_tool_error(fn),
             title=title,
@@ -210,4 +216,4 @@ def _version() -> str:
 
         return version("thunderbird-mcp")
     except Exception:
-        return "1.4.0"
+        return "1.5.0"

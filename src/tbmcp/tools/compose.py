@@ -246,7 +246,7 @@ def register(reg: Registrar) -> None:
         delivery_format: DeliveryFormat | None = None,
         custom_headers: dict[str, str] | None = None,
         confirm: bool = False,
-        consent: Gate("send this message from the user's account") = None,  # type: ignore[valid-type]
+        consent: Gate("send this message from the user's account", tier=2) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Write a message. Saves a reviewable draft unless `mode="send"`.
@@ -300,7 +300,7 @@ def register(reg: Registrar) -> None:
         mode: Literal["draft", "send", "later"] | None = None,
         request_key: str | None = None,
         confirm: bool = False,
-        consent: Gate("send this reply from the user's account") = None,  # type: ignore[valid-type]
+        consent: Gate("send this reply from the user's account", tier=2) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Reply to a message. Saves a reviewable draft unless `mode="send"`.
 
@@ -351,7 +351,7 @@ def register(reg: Registrar) -> None:
         mode: Literal["draft", "send", "later"] | None = None,
         request_key: str | None = None,
         confirm: bool = False,
-        consent: Gate("forward this message to someone else") = None,  # type: ignore[valid-type]
+        consent: Gate("forward this message to someone else", tier=2) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Forward a message. Saves a reviewable draft unless `mode="send"`.
 
@@ -556,7 +556,7 @@ def register(reg: Registrar) -> None:
         request_key: str,
         mode: Literal["send", "later"] = "send",
         confirm: bool = False,
-        consent: Gate("send this saved draft from the user's account") = None,  # type: ignore[valid-type]
+        consent: Gate("send this saved draft from the user's account", tier=2) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Send exactly the saved draft revision the user reviewed, or queue it.
 

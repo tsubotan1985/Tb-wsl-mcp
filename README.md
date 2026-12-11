@@ -79,6 +79,23 @@ previews a write; preference writes are allowlisted and credentials, proxy and
 security prefs are refused at both layers. `--read-only` registers no mutating tool
 at all.
 
+Hosts that drive the server themselves (an agent loop, a chat bridge) do not always
+have someone to answer a prompt, and a prompt per message is noise. Gates therefore
+carry a tier, and `--consent` decides which tiers still ask:
+
+| `--consent` | Routine: move, copy, tag, folder create | Consequential: Trash delete, filter removal, settings | Irreversible: send, empty Trash, permanent delete, restart |
+| --- | --- | --- | --- |
+| `all` (default) | asks | asks | asks |
+| `reversible` | runs | asks | asks |
+| `dangerous` | runs | runs | asks |
+| `none` | runs | runs | runs |
+
+`permanent=true` on `mail_delete` puts that one call in the irreversible tier whatever
+the mode, and `--consent-allow mail_delete` skips one named tool at any tier for a
+workflow that has already been agreed. Pre-approved calls are logged with the tool and
+the reason, so a looser mode stays auditable. `--yolo` is still the blunt switch;
+`--consent none` is the same policy written down.
+
 ## Toolsets
 
 Tools are grouped so an agent only pays context for what it uses. The default set is
@@ -91,7 +108,7 @@ tbmcp tools --toolsets all              # list what would be registered
 ```
 
 <!-- BEGIN GENERATED TOOL CATALOGUE -->
-124 tools across 10 toolsets; 54 of them read-only.
+128 tools across 11 toolsets; 58 of them read-only.
 Full signatures in [docs/TOOL-REFERENCE.md](docs/TOOL-REFERENCE.md).
 
 <details>
@@ -160,6 +177,18 @@ Full signatures in [docs/TOOL-REFERENCE.md](docs/TOOL-REFERENCE.md).
 | `mail_draft_send` | **destructive** | Send exactly the saved draft revision the user reviewed, or queue it |
 | `mail_compose_open` | write | Open a populated compose window for the user to finish by hand |
 | `mail_send_status` | read | List messages sitting in the Outbox, unsent |
+
+</details>
+
+<details>
+<summary><b><code>hermes</code></b> — 4 tools · on by default — </summary>
+
+| Tool | | What it does |
+| --- | --- | --- |
+| `send_preflight` | read | Check recipients and headers before sending. Sends nothing |
+| `send_bounces` | read | List recent bounce and non-delivery notices. Sends nothing |
+| `signature_candidates` | read | Extract signature blocks from recent Sent messages. Sends nothing |
+| `mail_unreplied` | read | List conversations where a reply is still owed — by either side |
 
 </details>
 

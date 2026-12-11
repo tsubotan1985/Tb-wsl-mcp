@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Tiered consent gates. Every `Gate(...)` declares a tier (routine, consequential,
+  irreversible) and `--consent all|reversible|dangerous|none` decides which tiers
+  still ask; `--consent-allow TOOL` skips one named tool at any tier. The default is
+  `all`, so an existing install behaves exactly as before. `permanent=true` on a
+  delete escalates that call to the irreversible tier rather than riding on the
+  policy that covers Trash deletes.
+
+### Fixed
+
+- `tests/test_version.py` still asserted 1.4.0 after the 1.5.0 release commit.
+
 ## 1.4.0 — 2026-11-01
 
 ### Added

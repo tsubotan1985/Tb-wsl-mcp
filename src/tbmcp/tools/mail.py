@@ -341,7 +341,7 @@ def register(reg: Registrar) -> None:
         message_ids: list[int],
         destination_folder_id: str,
         confirm: bool = False,
-        consent: Gate("move these messages to another folder") = None,  # type: ignore[valid-type]
+        consent: Gate("move these messages to another folder", tier=0) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Move messages into another folder.
@@ -374,7 +374,7 @@ def register(reg: Registrar) -> None:
         message_ids: list[int],
         destination_folder_id: str,
         confirm: bool = False,
-        consent: Gate("copy these messages to another folder") = None,  # type: ignore[valid-type]
+        consent: Gate("copy these messages to another folder", tier=0) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Copy messages into another folder, leaving the originals in place."""
         guard_write("copy messages")
@@ -394,7 +394,7 @@ def register(reg: Registrar) -> None:
     async def mail_archive(
         message_ids: list[int],
         confirm: bool = False,
-        consent: Gate("archive these messages") = None,  # type: ignore[valid-type]
+        consent: Gate("archive these messages", tier=0) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Archive messages using each account's configured archive layout."""
         guard_write("archive messages")
@@ -408,7 +408,7 @@ def register(reg: Registrar) -> None:
         message_ids: list[int],
         permanent: bool = False,
         confirm: bool = False,
-        consent: Gate("delete these messages") = None,  # type: ignore[valid-type]
+        consent: Gate("delete these messages", tier=1, escalate=("permanent",)) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Delete messages. Moves to Trash unless `permanent=true`.
@@ -445,7 +445,7 @@ def register(reg: Registrar) -> None:
         key: str | None = None,
         color: str | None = None,
         confirm: bool = False,
-        consent: Gate("add or change a message tag") = None,  # type: ignore[valid-type]
+        consent: Gate("add or change a message tag", tier=0) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Create a tag, or recolour/rename an existing one.
 
@@ -463,7 +463,7 @@ def register(reg: Registrar) -> None:
     async def mail_tag_delete(
         key: str,
         confirm: bool = False,
-        consent: Gate("delete a message tag") = None,  # type: ignore[valid-type]
+        consent: Gate("delete a message tag", tier=1) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Remove a tag definition. Messages keep the raw keyword but lose the label."""
         guard_write("delete tags")

@@ -121,7 +121,7 @@ def register(reg: Registrar) -> None:
         url: str | None = None,
         color: str | None = None,
         confirm: bool = False,
-        consent: Gate("create a calendar") = None,  # type: ignore[valid-type]
+        consent: Gate("create a calendar", tier=0) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Create a calendar and register it with Thunderbird.
 
@@ -147,7 +147,7 @@ def register(reg: Registrar) -> None:
         read_only: bool | None = None,
         disabled: bool | None = None,
         confirm: bool = False,
-        consent: Gate("change a calendar's settings") = None,  # type: ignore[valid-type]
+        consent: Gate("change a calendar's settings", tier=1) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Rename or recolour a calendar, or toggle read-only and disabled.
 
@@ -169,7 +169,7 @@ def register(reg: Registrar) -> None:
         calendar_id: str,
         unregister_only: bool = False,
         confirm: bool = False,
-        consent: Gate("delete a calendar and everything in it") = None,  # type: ignore[valid-type]
+        consent: Gate("delete a calendar and everything in it", tier=1) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Remove a calendar. Deletes its events and tasks with it.
@@ -292,7 +292,7 @@ def register(reg: Registrar) -> None:
         privacy: Privacy | None = None,
         priority: int | None = None,
         confirm: bool = False,
-        consent: Gate("create a calendar event") = None,  # type: ignore[valid-type]
+        consent: Gate("create a calendar event", tier=0) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Create an event. Omit `end` for a one-hour meeting.
 
@@ -364,7 +364,7 @@ def register(reg: Registrar) -> None:
         privacy: Privacy | None = None,
         priority: int | None = None,
         confirm: bool = False,
-        consent: Gate("change a calendar event") = None,  # type: ignore[valid-type]
+        consent: Gate("change a calendar event", tier=0) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Change an event. Only the fields you pass are touched.
 
@@ -423,7 +423,7 @@ def register(reg: Registrar) -> None:
         occurrence_date: str | None = None,
         timezone: str | None = None,
         confirm: bool = False,
-        consent: Gate("delete a calendar item") = None,  # type: ignore[valid-type]
+        consent: Gate("delete a calendar item", tier=1) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Delete an event or a task. Calendars have no trash, so this is final.
@@ -516,7 +516,7 @@ def register(reg: Registrar) -> None:
         priority: int | None = None,
         recurrence_rule: str | None = None,
         confirm: bool = False,
-        consent: Gate("create a task") = None,  # type: ignore[valid-type]
+        consent: Gate("create a task", tier=0) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Create a task. Everything but the title is optional.
 
@@ -573,7 +573,7 @@ def register(reg: Registrar) -> None:
         priority: int | None = None,
         recurrence_rule: str | None = None,
         confirm: bool = False,
-        consent: Gate("change a task") = None,  # type: ignore[valid-type]
+        consent: Gate("change a task", tier=0) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Change a task, or tick it off with `completed=true`.
 

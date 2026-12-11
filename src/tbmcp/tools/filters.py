@@ -195,7 +195,7 @@ def register(reg: Registrar) -> None:
         enabled: bool = True,
         position: int | None = None,
         confirm: bool = False,
-        consent: Gate("create a message filter") = None,  # type: ignore[valid-type]
+        consent: Gate("create a message filter", tier=0) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Create a filter. It is appended, so existing rules keep their order.
@@ -243,7 +243,7 @@ def register(reg: Registrar) -> None:
         run_when: list[str] | None = None,
         enabled: bool | None = None,
         confirm: bool = False,
-        consent: Gate("change a message filter") = None,  # type: ignore[valid-type]
+        consent: Gate("change a message filter", tier=0) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Change a filter in place. Only what you pass is touched.
@@ -288,7 +288,7 @@ def register(reg: Registrar) -> None:
         index: int,
         enabled: bool,
         confirm: bool = False,
-        consent: Gate("enable or disable a message filter") = None,  # type: ignore[valid-type]
+        consent: Gate("enable or disable a message filter", tier=0) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Turn one filter on or off without changing its definition.
 
@@ -314,7 +314,7 @@ def register(reg: Registrar) -> None:
         index: int,
         to_index: int,
         confirm: bool = False,
-        consent: Gate("change the order message filters run in") = None,  # type: ignore[valid-type]
+        consent: Gate("change the order message filters run in", tier=0) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Move a filter to a different position in the execution order.
 
@@ -340,7 +340,7 @@ def register(reg: Registrar) -> None:
         account_key: str,
         index: int,
         confirm: bool = False,
-        consent: Gate("delete a message filter") = None,  # type: ignore[valid-type]
+        consent: Gate("delete a message filter", tier=1) = None,  # type: ignore[valid-type]
         dry_run_only: bool = False,
     ) -> dict[str, Any]:
         """Delete a filter. Thunderbird keeps no history, so the rule is gone.
@@ -368,7 +368,7 @@ def register(reg: Registrar) -> None:
         folder_ids: list[str] | None = None,
         filter_indexes: list[int] | None = None,
         confirm: bool = False,
-        consent: Gate("run message filters over a folder") = None,  # type: ignore[valid-type]
+        consent: Gate("run message filters over a folder", tier=0) = None,  # type: ignore[valid-type]
     ) -> dict[str, Any]:
         """Apply filters to folders on demand, as "Run Filters on Folder" does.
 
